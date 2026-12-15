@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero Vired Performance Command Center</title>
+<style>
+  :root{
+    --bg1:#0b1024; --bg2:#1e2a5a; --card:rgba(255,255,255,.06);
+    --text:#ffffff; --muted:#9aa4c7; --a:#5b86ff; --b:#8b5cf6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;
+    font-family:'Segoe UI',system-ui,Arial,sans-serif; color:var(--text);
+    background:radial-gradient(circle at 20% 10%,var(--bg2),var(--bg1) 60%);
+  }
+  .card{
+    width:100%; max-width:440px; text-align:center; padding:44px 32px 32px;
+    background:var(--card); border:1px solid rgba(255,255,255,.12); border-radius:28px;
+    backdrop-filter:blur(14px); box-shadow:0 24px 60px rgba(0,0,0,.45);
+    animation:rise .6s ease both;
+  }
+  .logo{
+    width:72px;height:72px;margin:0 auto 18px;border-radius:20px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;font-weight:800;letter-spacing:1px;
+    background:linear-gradient(135deg,var(--a),var(--b));
+    box-shadow:0 10px 28px rgba(91,134,255,.5);
+  }
+  h1{font-size:26px;font-weight:700;margin-bottom:6px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:30px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    padding:16px;border:0;border-radius:14px;cursor:pointer;
+    font-size:17px;font-weight:600;color:#fff;
+    background:linear-gradient(90deg,var(--a),var(--b));
+    box-shadow:0 10px 26px rgba(91,134,255,.4);
+    transition:transform .2s,box-shadow .2s,opacity .2s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(139,92,246,.55)}
+  .btn:active{transform:translateY(0);opacity:.9}
+  .btn svg{width:20px;height:20px}
+  .note{margin-top:22px;color:#7d88b3;font-size:12px;line-height:1.5}
+  .status{margin-top:14px;font-size:13px;color:var(--muted);min-height:18px}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">HV</div>
+    <h1>Performance Command Center</h1>
+    <p class="sub">Degree Vertical Dashboard</p>
+
+    <button class="btn" id="openBtn" type="button">
+      Open Dashboard
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 3h7v7M10 14L21 3M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6"/>
+      </svg>
+    </button>
+
+    <div class="status" id="status" role="status"></div>
+    <p class="note">Opens in a new tab. Sign in with your herovired.com account.</p>
+  </main>
+
+<script>
+  const APP_URL = 'https://script.google.com/a/macros/herovired.com/s/AKfycbziOVbtItOkgCu0Ch7oHWEP5TgT5Za5bZh9MQ28vaqa/dev';
+
+  const btn = document.getElementById('openBtn');
+  const status = document.getElementById('status');
+
+  btn.addEventListener('click', function () {
+    const win = window.open(APP_URL, '_blank', 'noopener');
+    if (win) {
+      status.textContent = 'Dashboard opened in a new tab.';
+    } else {
+      // popup blocked: open in same tab
+      status.textContent = 'Popup blocked, opening here...';
+      window.location.href = APP_URL;
+    }
+  });
+</script>
+</body>
+</html>
